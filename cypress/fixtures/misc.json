@@ -1,0 +1,50 @@
+{
+  "profileNormal": {
+    "success": true,
+    "user": {
+      "id": 1,
+      "fname": "Test",
+      "lname": "User",
+      "email": "verified@example.com",
+      "created_at": "2026-01-01T00:00:00"
+    }
+  },
+  "profileMissingFields": {
+    "success": true,
+    "user": {
+      "id": 2,
+      "fname": "Min",
+      "lname": "",
+      "email": "min@example.com",
+      "created_at": null
+    }
+  },
+  "deleteSuccess": {
+    "success": true,
+    "message": "Account deleted successfully."
+  },
+  "deleteFailure": {
+    "success": false,
+    "error": "Could not delete account. Please try again."
+  },
+  "aiSuccess": {
+    "success": true,
+    "response": "Based on your spending, here are some tips..."
+  },
+  "ai400": {
+    "success": false,
+    "error": "Please provide a valid question."
+  },
+  "ai500": {
+    "success": false,
+    "error": "AI service error. Please try again."
+  },
+  "contactSuccess": {
+    "success": true,
+    "message": "Your message has been sent successfully."
+  },
+  "contactFailure": {
+    "success": false,
+    "error": "Failed to send message. Please try again."
+  }
+}

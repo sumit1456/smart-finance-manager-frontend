@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { expensesApi } from '../api/expenses';
+import { useExpensesQuery, useAddExpense } from '../hooks/useExpenses';
 import StatCard from '../components/common/StatCard';
 import AddExpenseModal from '../components/expenses/AddExpenseModal';
 import CategoryBreakdown from '../components/expenses/CategoryBreakdown';
@@ -12,51 +12,19 @@ import {
   Receipt,
   Sparkles,
   Calculator,
-  PieChart,
   PlusCircle,
   ArrowUpRight,
-  ShieldAlert,
   Bot
 } from 'lucide-react';
 
 export default function DashboardPage() {
   const { user } = useAuth();
-  const [expenseData, setExpenseData] = useState({
-    food: 0,
-    travel: 0,
-    entertainment: 0,
-    shopping: 0,
-    other: 0
-  });
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const { expenseData, total } = useExpensesQuery();
+  const addExpense = useAddExpense();
   const [addModalOpen, setAddModalOpen] = useState(false);
 
-  const fetchExpenses = async () => {
-    try {
-      setLoading(true);
-      const res = await expensesApi.getExpenses();
-      if (res.success && res.expense_data) {
-        setExpenseData(res.expense_data);
-        setTotal(res.total || 0);
-      }
-    } catch (err) {
-      console.error('Error fetching expenses:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchExpenses();
-  }, []);
-
   const handleAddExpense = async (amount, category) => {
-    const res = await expensesApi.addExpense(amount, category);
-    if (res.success) {
-      setExpenseData(res.expense_data);
-      setTotal(res.total);
-    }
+    await addExpense.mutateAsync({ amount, category });
   };
 
   // Find top spending category

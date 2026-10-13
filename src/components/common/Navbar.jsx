@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import {
@@ -19,7 +19,26 @@ export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [calcDropdown, setCalcDropdown] = useState(false);
+  const calcDropdownRef = useRef(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!calcDropdown) return;
+    const handleClickOutside = (e) => {
+      if (calcDropdownRef.current && !calcDropdownRef.current.contains(e.target)) {
+        setCalcDropdown(false);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setCalcDropdown(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [calcDropdown]);
 
   const handleLogout = async () => {
     await logout();
@@ -102,10 +121,9 @@ export default function Navbar() {
             </NavLink>
 
             {/* Calculators Dropdown */}
-            <div style={{ position: 'relative' }}>
+            <div style={{ position: 'relative' }} ref={calcDropdownRef}>
               <button
                 onClick={() => setCalcDropdown(!calcDropdown)}
-                onBlur={() => setTimeout(() => setCalcDropdown(false), 200)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -145,6 +163,7 @@ export default function Navbar() {
                 >
                   <Link
                     to="/calculators/sip"
+                    onClick={() => setCalcDropdown(false)}
                     style={{
                       padding: '8px 12px',
                       borderRadius: '8px',
@@ -159,6 +178,7 @@ export default function Navbar() {
                   </Link>
                   <Link
                     to="/calculators/lumpsum"
+                    onClick={() => setCalcDropdown(false)}
                     style={{
                       padding: '8px 12px',
                       borderRadius: '8px',

@@ -1,18 +1,18 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { expensesApi } from '../../api/expenses';
+import { useAiChat } from '../../hooks/useAiChat';
 import {
   Sparkles, Send, Bot, Copy, Check, Lightbulb, Loader2,
   ShieldCheck, AlertTriangle, AlertOctagon, TrendingDown,
-  CheckCircle2, ArrowRight, Zap, Target, User, RotateCcw
+  CheckCircle2, ArrowRight, ArrowDown, Zap, Target, User, RotateCcw
 } from 'lucide-react';
 
 export default function AiAssistantCard({ expenseData = {} }) {
   const [prompt, setPrompt] = useState('');
-  const [messages, setMessages] = useState([]);
-  const [loading, setLoading] = useState(false);
   const [copiedIdx, setCopiedIdx] = useState(null);
-  const messagesEndRef = useRef(null);
+  const [atBottom, setAtBottom] = useState(true);
+  const threadRef = useRef(null);
   const inputRef = useRef(null);
+  const { messages, loading, ask, clearChat: clearChatCache } = useAiChat();
 
   const PROMPT_SUGGESTIONS = [
     'Analyze my current spending breakdown',
@@ -23,9 +23,26 @@ export default function AiAssistantCard({ expenseData = {} }) {
     'Which category should I cut down first?'
   ];
 
+  const scrollThreadToBottom = (behavior = 'smooth') => {
+    const el = threadRef.current;
+    if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior });
+  };
+
+  const handleThreadScroll = () => {
+    const el = threadRef.current;
+    if (!el) return;
+    const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 64;
+    setAtBottom((prev) => (prev === nearBottom ? prev : nearBottom));
+  };
+
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, loading]);
+    if (!atBottom) return;
+    const id = requestAnimationFrame(() => {
+      scrollThreadToBottom(messages.length <= 1 ? 'auto' : 'smooth');
+    });
+    return () => cancelAnimationFrame(id);
+  }, [messages, loading, atBottom]);
 
   // Clicking a suggestion only fills the input — does NOT auto-submit
   const handleSuggestionClick = (text) => {
@@ -38,35 +55,9 @@ export default function AiAssistantCard({ expenseData = {} }) {
     const query = prompt.trim();
     if (!query || loading) return;
 
-    setMessages((prev) => [...prev, { role: 'user', text: query }]);
     setPrompt('');
-    setLoading(true);
-
-    try {
-      const res = await expensesApi.askAi(query, expenseData);
-      if (res.success) {
-        setMessages((prev) => [
-          ...prev,
-          { role: 'ai', text: res.response, structured: res.structured || null }
-        ]);
-      } else {
-        setMessages((prev) => [
-          ...prev,
-          {
-            role: 'ai',
-            text: 'Unable to generate advice at this moment. Please check your Gemini API key in the backend.',
-            structured: null
-          }
-        ]);
-      }
-    } catch (err) {
-      setMessages((prev) => [
-        ...prev,
-        { role: 'ai', text: `Error: ${err.message || 'Failed to connect to AI advisor.'}`, structured: null }
-      ]);
-    } finally {
-      setLoading(false);
-    }
+    setAtBottom(true);
+    await ask(query, expenseData);
   };
 
   const copyMessage = (text, idx) => {
@@ -76,9 +67,11 @@ export default function AiAssistantCard({ expenseData = {} }) {
   };
 
   const clearChat = () => {
-    setMessages([]);
+    clearChatCache();
     setPrompt('');
+    setAtBottom(true);
   };
+
 
   const getRiskBadge = (risk = '') => {
     const r = (risk || '').toLowerCase();
@@ -231,12 +224,17 @@ export default function AiAssistantCard({ expenseData = {} }) {
 
       {/* ── Chat Thread ─────────────────────────── */}
       {messages.length > 0 && (
-        <div style={{
-          maxHeight: '420px', overflowY: 'auto',
-          display: 'flex', flexDirection: 'column', gap: '14px',
-          marginBottom: '16px', paddingRight: '4px',
-          scrollbarWidth: 'thin', scrollbarColor: 'rgba(187,134,252,0.2) transparent'
-        }}>
+        <div
+          ref={threadRef}
+          onScroll={handleThreadScroll}
+          style={{
+            maxHeight: '420px', overflowY: 'auto',
+            display: 'flex', flexDirection: 'column', gap: '14px',
+            marginBottom: '16px', paddingRight: '4px',
+            overscrollBehavior: 'contain',
+            scrollbarWidth: 'thin', scrollbarColor: 'rgba(187,134,252,0.2) transparent'
+          }}
+        >
           {messages.map((msg, idx) => (
             <div
               key={idx}
@@ -319,7 +317,23 @@ export default function AiAssistantCard({ expenseData = {} }) {
             </div>
           )}
 
-          <div ref={messagesEndRef} />
+          {!atBottom && (
+            <button
+              type="button"
+              onClick={() => { setAtBottom(true); scrollThreadToBottom(); }}
+              style={{
+                position: 'sticky', bottom: '4px', alignSelf: 'center',
+                display: 'flex', alignItems: 'center', gap: '5px',
+                background: 'rgba(22,22,34,0.95)', border: '1px solid rgba(187,134,252,0.4)',
+                color: '#bb86fc', borderRadius: '20px', padding: '5px 12px',
+                fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer',
+                boxShadow: '0 6px 18px rgba(0,0,0,0.45)', backdropFilter: 'blur(6px)',
+                zIndex: 2
+              }}
+            >
+              <ArrowDown size={13} /> Jump to latest
+            </button>
+          )}
         </div>
       )}
 

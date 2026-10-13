@@ -1,0 +1,54 @@
+{
+  "snapshot": {
+    "food": 1500,
+    "travel": 800,
+    "entertainment": 300,
+    "shopping": 1200,
+    "other": 400,
+    "total": 4200
+  },
+  "emptySnapshot": {
+    "food": 0,
+    "travel": 0,
+    "entertainment": 0,
+    "shopping": 0,
+    "other": 0,
+    "total": 0
+  },
+  "singleCategorySnapshot": {
+    "food": 500,
+    "travel": 0,
+    "entertainment": 0,
+    "shopping": 0,
+    "other": 0,
+    "total": 500
+  },
+  "addSuccess": {
+    "success": true,
+    "message": "Expense added successfully.",
+    "new_total": 4300,
+    "category_total": 1600
+  },
+  "deductSuccess": {
+    "success": true,
+    "message": "Expense deducted successfully.",
+    "new_total": 4100,
+    "category_total": 1400
+  },
+  "overBalanceError": {
+    "success": false,
+    "error": "Insufficient balance in this category."
+  },
+  "invalidAmountError": {
+    "success": false,
+    "error": "Amount must be a positive integer."
+  },
+  "invalidCategoryError": {
+    "success": false,
+    "error": "Invalid category."
+  },
+  "unauthorizedError": {
+    "success": false,
+    "error": "Unauthorized. Please log in."
+  }
+}

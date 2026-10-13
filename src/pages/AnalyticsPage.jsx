@@ -1,39 +1,13 @@
-import React, { useState, useEffect } from 'react';
-import { expensesApi } from '../api/expenses';
+import React from 'react';
+import { useExpensesQuery } from '../hooks/useExpenses';
 import ExpensePieChart from '../components/analytics/ExpensePieChart';
 import ExpenseBarChart from '../components/analytics/ExpenseBarChart';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import { Link } from 'react-router-dom';
-import { PieChart, TrendingUp, Lightbulb, ArrowRight, Bot } from 'lucide-react';
+import { PieChart, Lightbulb, ArrowRight, Bot } from 'lucide-react';
 
 export default function AnalyticsPage() {
-  const [expenseData, setExpenseData] = useState({
-    food: 0,
-    travel: 0,
-    entertainment: 0,
-    shopping: 0,
-    other: 0
-  });
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const load = async () => {
-      try {
-        setLoading(true);
-        const res = await expensesApi.getExpenses();
-        if (res.success && res.expense_data) {
-          setExpenseData(res.expense_data);
-          setTotal(res.total || 0);
-        }
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, []);
+  const { expenseData, total, isLoading } = useExpensesQuery();
 
   const categories = ['food', 'travel', 'entertainment', 'shopping', 'other'];
   let highestCat = 'food';
@@ -62,7 +36,7 @@ export default function AnalyticsPage() {
           </p>
         </div>
 
-        {loading ? (
+        {isLoading ? (
           <LoadingSpinner text="Generating charts..." />
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>

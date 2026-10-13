@@ -1,0 +1,21 @@
+{
+  "verifiedUser": {
+    "email": "sumithatekar9@gmail.com",
+    "password": "123456",
+    "fname": "Test",
+    "lname": "User"
+  },
+  "unverifiedUser": {
+    "email": "unverified@example.com",
+    "password": "Password@1",
+    "fname": "Unver",
+    "lname": "Ified"
+  },
+  "newUser": {
+    "fname": "Jo",
+    "lname": "Hn",
+    "email": "newuser_cypress@example.com",
+    "password": "Aa12345!",
+    "confirm_password": "Aa12345!"
+  }
+}

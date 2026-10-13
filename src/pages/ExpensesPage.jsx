@@ -1,61 +1,40 @@
-import React, { useState, useEffect } from 'react';
-import { expensesApi } from '../api/expenses';
+import React, { useState, useEffect, useRef } from 'react';
+import { useExpensesQuery, useAddExpense, useDeleteExpense } from '../hooks/useExpenses';
 import { useAuth } from '../context/AuthContext';
 import CategoryBreakdown from '../components/expenses/CategoryBreakdown';
 import AddExpenseModal from '../components/expenses/AddExpenseModal';
 import DeleteExpenseModal from '../components/expenses/DeleteExpenseModal';
 import AiAssistantCard from '../components/expenses/AiAssistantCard';
 import LoadingSpinner from '../components/common/LoadingSpinner';
-import { PlusCircle, MinusCircle, Receipt, Sparkles } from 'lucide-react';
+import { PlusCircle, MinusCircle } from 'lucide-react';
 
 export default function ExpensesPage() {
   const { showToast } = useAuth();
-  const [expenseData, setExpenseData] = useState({
-    food: 0,
-    travel: 0,
-    entertainment: 0,
-    shopping: 0,
-    other: 0
-  });
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const { expenseData, total, isLoading, error } = useExpensesQuery();
+  const addExpense = useAddExpense();
+  const deleteExpense = useDeleteExpense();
 
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
-  const fetchExpenses = async () => {
-    try {
-      setLoading(true);
-      const res = await expensesApi.getExpenses();
-      if (res.success && res.expense_data) {
-        setExpenseData(res.expense_data);
-        setTotal(res.total || 0);
-      }
-    } catch (err) {
-      showToast(err.message || 'Failed to load expenses', 'error');
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  const errorShownRef = useRef(false);
   useEffect(() => {
-    fetchExpenses();
-  }, []);
+    if (error && !errorShownRef.current) {
+      errorShownRef.current = true;
+      showToast(error.message || 'Failed to load expenses', 'error');
+    }
+  }, [error, showToast]);
 
   const handleAddExpense = async (amount, category) => {
-    const res = await expensesApi.addExpense(amount, category);
+    const res = await addExpense.mutateAsync({ amount, category });
     if (res.success) {
-      setExpenseData(res.expense_data);
-      setTotal(res.total);
       showToast(res.message || 'Expense added successfully!', 'success');
     }
   };
 
   const handleDeleteExpense = async (amount, category) => {
-    const res = await expensesApi.deleteExpense(amount, category);
+    const res = await deleteExpense.mutateAsync({ amount, category });
     if (res.success) {
-      setExpenseData(res.expense_data);
-      setTotal(res.total);
       showToast(res.message || 'Expense deducted successfully!', 'info');
     }
   };
@@ -102,7 +81,7 @@ export default function ExpensesPage() {
           </div>
         </div>
 
-        {loading ? (
+        {isLoading ? (
           <LoadingSpinner text="Fetching financial records..." />
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>

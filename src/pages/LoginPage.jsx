@@ -1,28 +1,73 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Wallet, LogIn, Lock, Mail, Loader2, ArrowRight } from 'lucide-react';
+import { Wallet, LogIn, Lock, Mail, Loader2, ArrowRight, Eye, EyeOff, AlertCircle } from 'lucide-react';
 import OtpVerificationCard from '../components/OtpVerificationCard';
 
+// ── helpers ──────────────────────────────────────────────────────────────────
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function FieldError({ msg }) {
+  if (!msg) return null;
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '5px', color: '#cf6679', fontSize: '0.78rem' }}>
+      <AlertCircle size={13} />
+      <span>{msg}</span>
+    </div>
+  );
+}
+
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
+  const [email, setEmail]       = useState('');
   const [password, setPassword] = useState('');
-  const [step, setStep] = useState('form'); // 'form' | 'otp'
+  const [showPwd, setShowPwd]   = useState(false);
+  const [step, setStep]         = useState('form'); // 'form' | 'otp'
   const [otpEmail, setOtpEmail] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [loading, setLoading]   = useState(false);
+  const [error, setError]       = useState('');
 
-  const { login } = useAuth();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const from = location.state?.from?.pathname || '/dashboard';
+  // per-field validation errors
+  const [fieldErrors, setFieldErrors] = useState({ email: '', password: '' });
 
+  const { login }    = useAuth();
+  const navigate     = useNavigate();
+  const location     = useLocation();
+  const from         = location.state?.from?.pathname || '/dashboard';
+
+  // ── per-field validators ─────────────────────────────────────────────────
+  const validateEmail = (val) => {
+    if (!val)                  return 'Email is required.';
+    if (!EMAIL_RE.test(val))   return 'Enter a valid email address (e.g. name@example.com).';
+    return '';
+  };
+
+  const validatePassword = (val) => {
+    if (!val)           return 'Password is required.';
+    if (val.length < 6) return 'Password must be at least 6 characters.';
+    return '';
+  };
+
+  const handleEmailChange = (e) => {
+    const v = e.target.value;
+    setEmail(v);
+    setFieldErrors((prev) => ({ ...prev, email: validateEmail(v) }));
+  };
+
+  const handlePasswordChange = (e) => {
+    const v = e.target.value;
+    setPassword(v);
+    setFieldErrors((prev) => ({ ...prev, password: validatePassword(v) }));
+  };
+
+  // ── submit ───────────────────────────────────────────────────────────────
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email || !password) {
-      setError('Please provide both email and password.');
-      return;
-    }
+
+    const emailErr    = validateEmail(email);
+    const passwordErr = validatePassword(password);
+    setFieldErrors({ email: emailErr, password: passwordErr });
+
+    if (emailErr || passwordErr) return;
 
     try {
       setLoading(true);
@@ -48,9 +93,13 @@ export default function LoginPage() {
     }
   };
 
-  const handleOtpSuccess = () => {
-    navigate(from, { replace: true });
-  };
+  const handleOtpSuccess = () => navigate(from, { replace: true });
+
+  // ── shared input border style ────────────────────────────────────────────
+  const inputBorder = (field) =>
+    fieldErrors[field]
+      ? { paddingLeft: '42px', borderColor: 'rgba(207,102,121,0.7)', boxShadow: '0 0 0 2px rgba(207,102,121,0.15)' }
+      : { paddingLeft: '42px' };
 
   return (
     <div
@@ -101,11 +150,11 @@ export default function LoginPage() {
               </div>
               <h2 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '6px' }}>Welcome Back</h2>
               <p style={{ color: '#888b9e', fontSize: '0.88rem' }}>
-                Sign in to access your financial dashboard & AI insights
+                Sign in to access your financial dashboard &amp; AI insights
               </p>
             </div>
 
-            {/* Error notification */}
+            {/* Global error */}
             {error && (
               <div
                 style={{
@@ -123,7 +172,8 @@ export default function LoginPage() {
             )}
 
             {/* Form */}
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} noValidate>
+              {/* Email */}
               <div className="form-group">
                 <label className="form-label">Email Address</label>
                 <div style={{ position: 'relative' }}>
@@ -134,22 +184,24 @@ export default function LoginPage() {
                       left: '14px',
                       top: '50%',
                       transform: 'translateY(-50%)',
-                      color: '#7e8194'
+                      color: fieldErrors.email ? '#cf6679' : '#7e8194'
                     }}
                   />
                   <input
                     type="email"
                     className="form-input"
-                    style={{ paddingLeft: '42px' }}
+                    style={inputBorder('email')}
                     placeholder="name@example.com"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
+                    onChange={handleEmailChange}
+                    onBlur={handleEmailChange}
                     autoFocus
                   />
                 </div>
+                <FieldError msg={fieldErrors.email} />
               </div>
 
+              {/* Password */}
               <div className="form-group">
                 <label className="form-label">Password</label>
                 <div style={{ position: 'relative' }}>
@@ -160,19 +212,46 @@ export default function LoginPage() {
                       left: '14px',
                       top: '50%',
                       transform: 'translateY(-50%)',
-                      color: '#7e8194'
+                      color: fieldErrors.password ? '#cf6679' : '#7e8194'
                     }}
                   />
                   <input
-                    type="password"
+                    type={showPwd ? 'text' : 'password'}
                     className="form-input"
-                    style={{ paddingLeft: '42px' }}
-                    placeholder="••••••••"
+                    style={{
+                      paddingLeft: '42px',
+                      paddingRight: '42px',
+                      ...(fieldErrors.password
+                        ? { borderColor: 'rgba(207,102,121,0.7)', boxShadow: '0 0 0 2px rgba(207,102,121,0.15)' }
+                        : {})
+                    }}
+                    placeholder="Min. 6 characters"
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
+                    onChange={handlePasswordChange}
+                    onBlur={handlePasswordChange}
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPwd((p) => !p)}
+                    style={{
+                      position: 'absolute',
+                      right: '12px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      color: '#7e8194',
+                      padding: 0,
+                      lineHeight: 0
+                    }}
+                    tabIndex={-1}
+                    aria-label={showPwd ? 'Hide password' : 'Show password'}
+                  >
+                    {showPwd ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
                 </div>
+                <FieldError msg={fieldErrors.password} />
               </div>
 
               <button
