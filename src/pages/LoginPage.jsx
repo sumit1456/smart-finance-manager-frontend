@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Wallet, LogIn, Lock, Mail, Loader2, ArrowRight, Eye, EyeOff, AlertCircle } from 'lucide-react';
-import OtpVerificationCard from '../components/OtpVerificationCard';
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -21,8 +20,6 @@ export default function LoginPage() {
   const [email, setEmail]       = useState('');
   const [password, setPassword] = useState('');
   const [showPwd, setShowPwd]   = useState(false);
-  const [step, setStep]         = useState('form'); // 'form' | 'otp'
-  const [otpEmail, setOtpEmail] = useState('');
   const [loading, setLoading]   = useState(false);
   const [error, setError]       = useState('');
 
@@ -73,27 +70,17 @@ export default function LoginPage() {
       setLoading(true);
       setError('');
       const res = await login(email, password);
-      if (res.require_otp) {
-        setOtpEmail(res.email || email);
-        setStep('otp');
-      } else if (res.success) {
+      if (res.success) {
         navigate(from, { replace: true });
       } else {
         setError(res.error || 'Invalid email or password.');
       }
     } catch (err) {
-      if (err.require_otp) {
-        setOtpEmail(err.email || email);
-        setStep('otp');
-      } else {
-        setError(err.message || 'Login failed. Please check your credentials.');
-      }
+      setError(err.message || 'Login failed. Please check your credentials.');
     } finally {
       setLoading(false);
     }
   };
-
-  const handleOtpSuccess = () => navigate(from, { replace: true });
 
   // ── shared input border style ────────────────────────────────────────────
   const inputBorder = (field) =>
@@ -116,41 +103,32 @@ export default function LoginPage() {
         className="glass-card"
         style={{
           width: '100%',
-          maxWidth: '460px',
-          padding: step === 'otp' ? '12px' : '36px 32px',
-          border: '1px solid rgba(187, 134, 252, 0.25)',
-          boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6)'
+          maxWidth: '440px',
+          padding: '36px 32px',
+          border: '1px solid var(--border)',
+          boxShadow: 'var(--shadow-md)'
         }}
       >
-        {step === 'otp' ? (
-          <OtpVerificationCard
-            email={otpEmail}
-            onSuccess={handleOtpSuccess}
-            onBack={() => setStep('form')}
-          />
-        ) : (
-          <>
             {/* Header */}
             <div style={{ textAlign: 'center', marginBottom: '28px' }}>
               <div
                 style={{
-                  width: '50px',
-                  height: '50px',
-                  borderRadius: '14px',
-                  background: 'linear-gradient(135deg, #bb86fc 0%, #9d4edd 100%)',
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '10px',
+                  background: 'var(--accent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  margin: '0 auto 16px',
-                  boxShadow: '0 6px 20px rgba(187, 134, 252, 0.4)',
-                  color: '#0a0a0f'
+                  margin: '0 auto 14px',
+                  color: 'var(--accent-foreground)'
                 }}
               >
-                <Wallet size={26} strokeWidth={2.4} />
+                <Wallet size={22} strokeWidth={2.2} />
               </div>
-              <h2 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '6px' }}>Welcome Back</h2>
-              <p style={{ color: '#888b9e', fontSize: '0.88rem' }}>
-                Sign in to access your financial dashboard &amp; AI insights
+              <h2 style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: '4px' }}>Welcome Back</h2>
+              <p style={{ color: 'var(--foreground-secondary)', fontSize: '0.88rem', marginBottom: 0 }}>
+                Sign in to access your financial dashboard
               </p>
             </div>
 
@@ -184,7 +162,7 @@ export default function LoginPage() {
                       left: '14px',
                       top: '50%',
                       transform: 'translateY(-50%)',
-                      color: fieldErrors.email ? '#cf6679' : '#7e8194'
+                      color: fieldErrors.email ? '#cf6679' : '#737373'
                     }}
                   />
                   <input
@@ -212,7 +190,7 @@ export default function LoginPage() {
                       left: '14px',
                       top: '50%',
                       transform: 'translateY(-50%)',
-                      color: fieldErrors.password ? '#cf6679' : '#7e8194'
+                      color: fieldErrors.password ? '#cf6679' : '#737373'
                     }}
                   />
                   <input
@@ -241,7 +219,7 @@ export default function LoginPage() {
                       background: 'none',
                       border: 'none',
                       cursor: 'pointer',
-                      color: '#7e8194',
+                      color: '#737373',
                       padding: 0,
                       lineHeight: 0
                     }}
@@ -271,18 +249,16 @@ export default function LoginPage() {
                 marginTop: '24px',
                 textAlign: 'center',
                 fontSize: '0.88rem',
-                color: '#888b9e',
-                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+                color: 'var(--foreground-secondary)',
+                borderTop: '1px solid var(--border)',
                 paddingTop: '20px'
               }}
             >
               Don't have an account?{' '}
-              <Link to="/signup" style={{ color: '#bb86fc', fontWeight: 600 }}>
+              <Link to="/signup" style={{ color: 'var(--foreground)', fontWeight: 600 }}>
                 Create one for free <ArrowRight size={14} style={{ display: 'inline', verticalAlign: 'middle' }} />
               </Link>
             </div>
-          </>
-        )}
       </div>
     </div>
   );

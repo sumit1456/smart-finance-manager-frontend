@@ -69,9 +69,9 @@ export default function AddExpenseModal({ isOpen, onClose, onAddSuccess }) {
                     gap: '8px',
                     padding: '10px 12px',
                     borderRadius: '10px',
-                    background: isSelected ? config.bg : 'rgba(255, 255, 255, 0.03)',
-                    border: isSelected ? `2px solid ${config.color}` : '1px solid rgba(255, 255, 255, 0.08)',
-                    color: isSelected ? '#fff' : '#9598a6',
+                    background: isSelected ? config.bg : '#f7f7f7',
+                    border: isSelected ? `2px solid ${config.color}` : '1px solid #e5e5e5',
+                    color: isSelected ? '#fff' : '#525252',
                     cursor: 'pointer',
                     fontSize: '0.85rem',
                     fontWeight: isSelected ? 600 : 400,
@@ -98,7 +98,7 @@ export default function AddExpenseModal({ isOpen, onClose, onAddSuccess }) {
                 top: '50%',
                 transform: 'translateY(-50%)',
                 fontSize: '1.2rem',
-                color: '#bb86fc',
+                color: '#000000',
                 fontWeight: 700
               }}
             >
@@ -121,7 +121,7 @@ export default function AddExpenseModal({ isOpen, onClose, onAddSuccess }) {
 
         {/* Quick Amount Presets */}
         <div style={{ marginBottom: '20px' }}>
-          <span style={{ fontSize: '0.75rem', color: '#7e8194', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <span style={{ fontSize: '0.75rem', color: '#737373', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             Quick Add
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '6px' }}>
@@ -131,8 +131,8 @@ export default function AddExpenseModal({ isOpen, onClose, onAddSuccess }) {
                 key={val}
                 onClick={() => setAmount(val.toString())}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  background: '#f0f0f0',
+                  border: '1px solid var(--border-color)',
                   color: '#bbb',
                   borderRadius: '6px',
                   padding: '4px 10px',

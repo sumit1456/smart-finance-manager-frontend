@@ -15,20 +15,6 @@ export const authApi = {
     });
   },
 
-  verifyOtp: async (email, otp) => {
-    return apiRequest('/api/auth/verify-otp', {
-      method: 'POST',
-      body: { email, otp }
-    });
-  },
-
-  resendOtp: async (email) => {
-    return apiRequest('/api/auth/resend-otp', {
-      method: 'POST',
-      body: { email }
-    });
-  },
-
   logout: async () => {
     return apiRequest('/api/auth/logout', {
       method: 'POST'

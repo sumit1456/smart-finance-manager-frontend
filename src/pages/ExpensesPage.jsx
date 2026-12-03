@@ -57,7 +57,7 @@ export default function ExpensesPage() {
             <h1 style={{ fontSize: '1.85rem', fontWeight: 800, marginBottom: '4px' }}>
               Expense Tracker & <span className="text-gradient-purple">AI Coach</span>
             </h1>
-            <p style={{ color: '#8b8e9f', fontSize: '0.9rem', margin: 0 }}>
+            <p style={{ color: '#525252', fontSize: '0.9rem', margin: 0 }}>
               Record transactions, manage category balances, and receive Gemini financial insights.
             </p>
           </div>

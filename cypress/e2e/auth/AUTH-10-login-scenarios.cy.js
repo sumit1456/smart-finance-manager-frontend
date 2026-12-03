@@ -33,12 +33,4 @@ describe('AUTH-10 | Login – authentication scenarios', () => {
     cy.wait('@loginUnknown');
     cy.contains(/invalid email or password/i).should('be.visible');
   });
-
-  it('unverified account → opens OTP step', () => {
-    cy.intercept('POST', '**/api/auth/login', { fixture: 'auth.json', fixtureProperty: 'loginRequireOtp' }).as('loginOtp');
-    cy.fillLogin({ email: 'unverified@example.com', password: 'Password@1' });
-    cy.submitForm();
-    cy.wait('@loginOtp');
-    cy.contains(/check your email/i).should('be.visible');
-  });
 });

@@ -44,8 +44,8 @@ export default function ExpenseBarChart({ expenseData = {} }) {
         ],
         borderColor: [
           '#ff9f43',
-          '#03dac6',
-          '#bb86fc',
+          '#000000',
+          '#000000',
           '#ff6b9d',
           '#48dbfb'
         ],
@@ -63,10 +63,10 @@ export default function ExpenseBarChart({ expenseData = {} }) {
         display: false
       },
       tooltip: {
-        backgroundColor: '#1b1b28',
-        titleColor: '#bb86fc',
+        backgroundColor: '#ffffff',
+        titleColor: '#000000',
         bodyColor: '#fff',
-        borderColor: 'rgba(255,255,255,0.1)',
+        borderColor: '#e5e5e5',
         borderWidth: 1,
         padding: 12,
         callbacks: {
@@ -79,21 +79,21 @@ export default function ExpenseBarChart({ expenseData = {} }) {
     scales: {
       x: {
         grid: {
-          color: 'rgba(255, 255, 255, 0.04)',
+          color: '#f7f7f7',
           drawBorder: false
         },
         ticks: {
-          color: '#8b8e9f',
+          color: '#525252',
           font: { family: 'Inter', size: 11 }
         }
       },
       y: {
         grid: {
-          color: 'rgba(255, 255, 255, 0.06)',
+          color: '#e5e5e5',
           drawBorder: false
         },
         ticks: {
-          color: '#8b8e9f',
+          color: '#525252',
           font: { family: 'Inter', size: 11 },
           callback: function (val) {
             return '₹' + val.toLocaleString('en-IN');
@@ -106,8 +106,8 @@ export default function ExpenseBarChart({ expenseData = {} }) {
   return (
     <div className="glass-card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', height: '100%' }}>
       <div style={{ marginBottom: '16px' }}>
-        <h3 style={{ fontSize: '1.15rem', color: '#fff', marginBottom: '4px' }}>Category Comparison</h3>
-        <p style={{ fontSize: '0.84rem', color: '#888b9e' }}>Comparative spending volume per category</p>
+        <h3 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', marginBottom: '4px' }}>Category Comparison</h3>
+        <p style={{ fontSize: '0.84rem', color: '#525252' }}>Comparative spending volume per category</p>
       </div>
 
       <div style={{ flex: 1, minHeight: '260px' }}>

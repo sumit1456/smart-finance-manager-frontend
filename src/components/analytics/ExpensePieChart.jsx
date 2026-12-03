@@ -34,7 +34,7 @@ export default function ExpensePieChart({ expenseData = {}, total = 0 }) {
               'rgba(72, 219, 251, 0.85)'
             ]
           : ['#222', '#282828', '#333', '#3a3a3a', '#444'],
-        borderColor: '#161622',
+        borderColor: 'var(--bg-surface)',
         borderWidth: 3,
         hoverOffset: 8
       }
@@ -48,7 +48,7 @@ export default function ExpensePieChart({ expenseData = {}, total = 0 }) {
       legend: {
         position: 'bottom',
         labels: {
-          color: '#a0a3bd',
+          color: '#525252',
           font: { family: 'Inter', size: 12 },
           padding: 18,
           usePointStyle: true,
@@ -56,10 +56,10 @@ export default function ExpensePieChart({ expenseData = {}, total = 0 }) {
         }
       },
       tooltip: {
-        backgroundColor: '#1b1b28',
-        titleColor: '#bb86fc',
+        backgroundColor: '#ffffff',
+        titleColor: '#000000',
         bodyColor: '#fff',
-        borderColor: 'rgba(255,255,255,0.1)',
+        borderColor: '#e5e5e5',
         borderWidth: 1,
         padding: 12,
         boxPadding: 6,
@@ -79,8 +79,8 @@ export default function ExpensePieChart({ expenseData = {}, total = 0 }) {
   return (
     <div className="glass-card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', height: '100%' }}>
       <div style={{ marginBottom: '16px' }}>
-        <h3 style={{ fontSize: '1.15rem', color: '#fff', marginBottom: '4px' }}>Expense Distribution</h3>
-        <p style={{ fontSize: '0.84rem', color: '#888b9e' }}>Percentage allocation across categories</p>
+        <h3 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', marginBottom: '4px' }}>Expense Distribution</h3>
+        <p style={{ fontSize: '0.84rem', color: '#525252' }}>Percentage allocation across categories</p>
       </div>
 
       <div style={{ position: 'relative', flex: 1, minHeight: '260px' }}>
@@ -96,10 +96,10 @@ export default function ExpensePieChart({ expenseData = {}, total = 0 }) {
             pointerEvents: 'none'
           }}
         >
-          <span style={{ fontSize: '0.75rem', color: '#888b9e', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <span style={{ fontSize: '0.75rem', color: '#525252', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             Total
           </span>
-          <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', fontFamily: 'var(--font-heading)' }}>
+          <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', fontFamily: 'var(--font-heading)' }}>
             ₹{Number(total).toLocaleString('en-IN')}
           </div>
         </div>

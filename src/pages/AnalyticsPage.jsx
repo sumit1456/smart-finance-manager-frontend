@@ -31,7 +31,7 @@ export default function AnalyticsPage() {
           <h1 style={{ fontSize: '1.85rem', fontWeight: 800, marginBottom: '4px' }}>
             Spending <span className="text-gradient-purple">Analytics</span> & Trends
           </h1>
-          <p style={{ color: '#8b8e9f', fontSize: '0.9rem', margin: 0 }}>
+          <p style={{ color: '#525252', fontSize: '0.9rem', margin: 0 }}>
             Analyze expenditure patterns, ratios, and category volumes to optimize your cashflow.
           </p>
         </div>
@@ -51,7 +51,7 @@ export default function AnalyticsPage() {
               className="glass-card"
               style={{
                 padding: '24px 28px',
-                background: 'linear-gradient(135deg, rgba(187, 134, 252, 0.08) 0%, rgba(3, 218, 198, 0.08) 100%)',
+                background: 'linear-gradient(135deg, #f7f7f7 0%, #f7f7f7 100%)',
                 display: 'flex',
                 flexWrap: 'wrap',
                 alignItems: 'center',
@@ -65,8 +65,8 @@ export default function AnalyticsPage() {
                     width: '42px',
                     height: '42px',
                     borderRadius: '12px',
-                    background: 'rgba(187, 134, 252, 0.2)',
-                    color: '#bb86fc',
+                    background: '#e5e5e5',
+                    color: '#000000',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center'
@@ -75,11 +75,11 @@ export default function AnalyticsPage() {
                   <Lightbulb size={22} />
                 </div>
                 <div>
-                  <h4 style={{ fontSize: '1.05rem', color: '#fff', marginBottom: '2px' }}>
+                  <h4 style={{ fontSize: '1.05rem', color: 'var(--text-primary)', marginBottom: '2px' }}>
                     Highest Expense:{' '}
-                    <span style={{ color: '#03dac6', textTransform: 'capitalize' }}>{highestCat}</span> (₹{highestAmount.toLocaleString('en-IN')})
+                    <span style={{ color: '#000000', textTransform: 'capitalize' }}>{highestCat}</span> (₹{highestAmount.toLocaleString('en-IN')})
                   </h4>
-                  <p style={{ fontSize: '0.85rem', color: '#8b8e9f', margin: 0 }}>
+                  <p style={{ fontSize: '0.85rem', color: '#525252', margin: 0 }}>
                     {total > 0
                       ? `${highestCat.toUpperCase()} accounts for ${Math.round((highestAmount / total) * 100)}% of your total expenditure.`
                       : 'Add your first expense to generate automated distribution insights.'}

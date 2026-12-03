@@ -33,8 +33,8 @@ export default function NotFoundPage() {
       </div>
 
       <h1 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '8px' }}>404</h1>
-      <h2 style={{ fontSize: '1.4rem', color: '#fff', marginBottom: '12px' }}>Page Not Found</h2>
-      <p style={{ color: '#8b8e9f', maxWidth: '420px', marginBottom: '28px', fontSize: '0.92rem' }}>
+      <h2 style={{ fontSize: '1.4rem', color: 'var(--text-primary)', marginBottom: '12px' }}>Page Not Found</h2>
+      <p style={{ color: '#525252', maxWidth: '420px', marginBottom: '28px', fontSize: '0.92rem' }}>
         The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
       </p>
 

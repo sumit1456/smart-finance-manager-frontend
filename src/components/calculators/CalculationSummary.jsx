@@ -23,7 +23,7 @@ export default function CalculationSummary({
       {
         data: [investedAmount, Math.max(estReturns, 0)],
         backgroundColor: ['rgba(3, 218, 198, 0.85)', 'rgba(187, 134, 252, 0.85)'],
-        borderColor: '#161622',
+        borderColor: 'var(--bg-surface)',
         borderWidth: 2
       }
     ]
@@ -35,7 +35,7 @@ export default function CalculationSummary({
     plugins: {
       legend: { display: false },
       tooltip: {
-        backgroundColor: '#1b1b28',
+        backgroundColor: '#ffffff',
         padding: 10,
         callbacks: {
           label: (ctx) => ` ₹${Number(ctx.parsed).toLocaleString('en-IN')}`
@@ -54,17 +54,17 @@ export default function CalculationSummary({
         flexDirection: 'column',
         justifyContent: 'space-between',
         height: '100%',
-        border: '1px solid rgba(187, 134, 252, 0.2)'
+        border: '1px solid #e5e5e5'
       }}
     >
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-          <h3 style={{ fontSize: '1.15rem', color: '#fff' }}>Projected Wealth</h3>
+          <h3 style={{ fontSize: '1.15rem', color: 'var(--text-primary)' }}>Projected Wealth</h3>
           <button
             onClick={triggerConfetti}
             className="btn btn-ghost btn-sm"
             title="Celebrate Milestones!"
-            style={{ color: '#bb86fc', padding: '4px 8px' }}
+            style={{ color: '#000000', padding: '4px 8px' }}
           >
             <Sparkles size={16} />
           </button>
@@ -82,7 +82,7 @@ export default function CalculationSummary({
               textAlign: 'center'
             }}
           >
-            <TrendingUp size={20} color="#03dac6" />
+            <TrendingUp size={20} color="#000000" />
           </div>
         </div>
 
@@ -95,12 +95,12 @@ export default function CalculationSummary({
               alignItems: 'center',
               padding: '10px 14px',
               borderRadius: '10px',
-              background: 'rgba(3, 218, 198, 0.08)',
-              border: '1px solid rgba(3, 218, 198, 0.2)'
+              background: '#f7f7f7',
+              border: '1px solid #e5e5e5'
             }}
           >
             <span style={{ fontSize: '0.88rem', color: '#9df3ea' }}>Total Invested</span>
-            <span style={{ fontSize: '1.05rem', fontWeight: 700, color: '#03dac6' }}>
+            <span style={{ fontSize: '1.05rem', fontWeight: 700, color: '#000000' }}>
               ₹{Number(investedAmount).toLocaleString('en-IN')}
             </span>
           </div>
@@ -112,12 +112,12 @@ export default function CalculationSummary({
               alignItems: 'center',
               padding: '10px 14px',
               borderRadius: '10px',
-              background: 'rgba(187, 134, 252, 0.08)',
-              border: '1px solid rgba(187, 134, 252, 0.2)'
+              background: '#f7f7f7',
+              border: '1px solid #e5e5e5'
             }}
           >
             <span style={{ fontSize: '0.88rem', color: '#ddbdfc' }}>Estimated Returns</span>
-            <span style={{ fontSize: '1.05rem', fontWeight: 700, color: '#bb86fc' }}>
+            <span style={{ fontSize: '1.05rem', fontWeight: 700, color: '#000000' }}>
               ₹{Number(estReturns).toLocaleString('en-IN')}
             </span>
           </div>
@@ -130,7 +130,7 @@ export default function CalculationSummary({
           marginTop: '24px',
           padding: '18px',
           borderRadius: '14px',
-          background: 'linear-gradient(135deg, rgba(187, 134, 252, 0.2) 0%, rgba(3, 218, 198, 0.2) 100%)',
+          background: 'linear-gradient(135deg, #e5e5e5 0%, #e5e5e5 100%)',
           border: '1px solid rgba(187, 134, 252, 0.4)',
           textAlign: 'center'
         }}
@@ -142,7 +142,7 @@ export default function CalculationSummary({
           style={{
             fontSize: '1.9rem',
             fontWeight: 800,
-            color: '#fff',
+            color: 'var(--text-primary)',
             fontFamily: 'var(--font-heading)',
             marginTop: '4px',
             textShadow: '0 2px 10px rgba(187, 134, 252, 0.5)'

@@ -34,22 +34,22 @@ export default function GrowthProjectionChart({ years = 10, yearlyData = [] }) {
       {
         label: 'Total Value (₹)',
         data: totalData,
-        borderColor: '#bb86fc',
+        borderColor: '#000000',
         backgroundColor: 'rgba(187, 134, 252, 0.18)',
         fill: true,
         tension: 0.35,
-        pointBackgroundColor: '#bb86fc',
+        pointBackgroundColor: '#000000',
         pointBorderColor: '#fff',
         pointRadius: 3
       },
       {
         label: 'Invested Amount (₹)',
         data: investedData,
-        borderColor: '#03dac6',
+        borderColor: '#000000',
         backgroundColor: 'rgba(3, 218, 198, 0.1)',
         fill: true,
         tension: 0.35,
-        pointBackgroundColor: '#03dac6',
+        pointBackgroundColor: '#000000',
         pointBorderColor: '#fff',
         pointRadius: 3
       }
@@ -63,16 +63,16 @@ export default function GrowthProjectionChart({ years = 10, yearlyData = [] }) {
       legend: {
         position: 'top',
         labels: {
-          color: '#a0a3bd',
+          color: '#525252',
           font: { family: 'Inter', size: 12 },
           usePointStyle: true
         }
       },
       tooltip: {
-        backgroundColor: '#1b1b28',
-        titleColor: '#bb86fc',
+        backgroundColor: '#ffffff',
+        titleColor: '#000000',
         bodyColor: '#fff',
-        borderColor: 'rgba(255,255,255,0.1)',
+        borderColor: '#e5e5e5',
         borderWidth: 1,
         padding: 12,
         callbacks: {
@@ -82,13 +82,13 @@ export default function GrowthProjectionChart({ years = 10, yearlyData = [] }) {
     },
     scales: {
       x: {
-        grid: { color: 'rgba(255, 255, 255, 0.04)' },
-        ticks: { color: '#8b8e9f', font: { family: 'Inter', size: 11 } }
+        grid: { color: '#f7f7f7' },
+        ticks: { color: '#525252', font: { family: 'Inter', size: 11 } }
       },
       y: {
-        grid: { color: 'rgba(255, 255, 255, 0.06)' },
+        grid: { color: '#e5e5e5' },
         ticks: {
-          color: '#8b8e9f',
+          color: '#525252',
           font: { family: 'Inter', size: 11 },
           callback: (v) => '₹' + v.toLocaleString('en-IN')
         }
@@ -99,8 +99,8 @@ export default function GrowthProjectionChart({ years = 10, yearlyData = [] }) {
   return (
     <div className="glass-card" style={{ padding: '24px', height: '100%' }}>
       <div style={{ marginBottom: '16px' }}>
-        <h3 style={{ fontSize: '1.15rem', color: '#fff', marginBottom: '4px' }}>Growth Trajectory</h3>
-        <p style={{ fontSize: '0.84rem', color: '#888b9e' }}>Year-by-year compounding projection</p>
+        <h3 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', marginBottom: '4px' }}>Growth Trajectory</h3>
+        <p style={{ fontSize: '0.84rem', color: '#525252' }}>Year-by-year compounding projection</p>
       </div>
       <div style={{ height: '280px' }}>
         <Line data={chartData} options={options} />

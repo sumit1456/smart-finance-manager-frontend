@@ -48,7 +48,7 @@ export default function SipCalculatorPage() {
             <ArrowLeft size={16} />
             <span>Back to Dashboard</span>
           </Link>
-          <Link to="/calculators/lumpsum" style={{ color: '#03dac6', fontSize: '0.88rem', fontWeight: 600 }}>
+          <Link to="/calculators/lumpsum" style={{ color: '#000000', fontSize: '0.88rem', fontWeight: 600 }}>
             Switch to Lumpsum Calculator →
           </Link>
         </div>
@@ -61,7 +61,7 @@ export default function SipCalculatorPage() {
           <h1 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: '6px' }}>
             SIP <span className="text-gradient-purple">Wealth Calculator</span>
           </h1>
-          <p style={{ color: '#8b8e9f', fontSize: '0.92rem', margin: 0 }}>
+          <p style={{ color: '#525252', fontSize: '0.92rem', margin: 0 }}>
             Calculate the future value of regular monthly investments with the power of compounding.
           </p>
         </div>
@@ -70,7 +70,7 @@ export default function SipCalculatorPage() {
         <div className="grid-2" style={{ marginBottom: '32px' }}>
           {/* Controls Card */}
           <div className="glass-card" style={{ padding: '28px' }}>
-            <h3 style={{ fontSize: '1.2rem', color: '#fff', marginBottom: '20px' }}>Investment Parameters</h3>
+            <h3 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', marginBottom: '20px' }}>Investment Parameters</h3>
 
             <SliderInput
               label="Monthly Investment"
@@ -108,12 +108,12 @@ export default function SipCalculatorPage() {
                 marginTop: '20px',
                 padding: '14px 16px',
                 borderRadius: '12px',
-                background: 'rgba(187, 134, 252, 0.08)',
-                border: '1px solid rgba(187, 134, 252, 0.2)',
+                background: '#f7f7f7',
+                border: '1px solid #e5e5e5',
                 display: 'flex',
                 gap: '10px',
                 fontSize: '0.84rem',
-                color: '#d1b2fc'
+                color: '#525252'
               }}
             >
               <Sparkles size={18} style={{ flexShrink: 0, marginTop: '2px' }} />

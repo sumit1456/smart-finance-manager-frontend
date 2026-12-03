@@ -38,7 +38,7 @@ export default function Modal({ isOpen, onClose, title, children, maxWidth = '50
         style={{
           width: '100%',
           maxWidth,
-          backgroundColor: '#161622',
+          backgroundColor: 'var(--bg-surface)',
           borderRadius: '20px',
           border: '1px solid rgba(255, 255, 255, 0.12)',
           boxShadow: '0 20px 60px rgba(0, 0, 0, 0.8)',
@@ -54,17 +54,17 @@ export default function Modal({ isOpen, onClose, title, children, maxWidth = '50
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '20px 24px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
+            borderBottom: '1px solid #e5e5e5'
           }}
         >
-          <h3 style={{ fontSize: '1.15rem', color: '#fff', margin: 0 }}>{title}</h3>
+          <h3 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', margin: 0 }}>{title}</h3>
           <button
             onClick={onClose}
             style={{
-              background: 'rgba(255, 255, 255, 0.06)',
+              background: '#e5e5e5',
               border: 'none',
               borderRadius: '8px',
-              color: '#8b8e9f',
+              color: '#525252',
               cursor: 'pointer',
               padding: '6px',
               display: 'flex',
@@ -77,8 +77,8 @@ export default function Modal({ isOpen, onClose, title, children, maxWidth = '50
               e.currentTarget.style.background = 'rgba(255, 255, 255, 0.12)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.color = '#8b8e9f';
-              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)';
+              e.currentTarget.style.color = '#525252';
+              e.currentTarget.style.background = '#e5e5e5';
             }}
           >
             <X size={18} />

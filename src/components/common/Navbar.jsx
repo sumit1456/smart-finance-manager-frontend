@@ -11,7 +11,6 @@ import {
   LogOut,
   Menu,
   X,
-  Mail,
   ChevronDown
 } from 'lucide-react';
 
@@ -48,15 +47,14 @@ export default function Navbar() {
   const navLinkStyle = ({ isActive }) => ({
     display: 'flex',
     alignItems: 'center',
-    gap: '8px',
-    padding: '8px 14px',
-    borderRadius: '10px',
-    fontSize: '0.9rem',
-    fontWeight: 500,
-    color: isActive ? '#bb86fc' : '#a0a3bd',
-    backgroundColor: isActive ? 'rgba(187, 134, 252, 0.12)' : 'transparent',
-    border: isActive ? '1px solid rgba(187, 134, 252, 0.25)' : '1px solid transparent',
-    transition: 'all 0.2s ease',
+    gap: '6px',
+    padding: '7px 12px',
+    borderRadius: '8px',
+    fontSize: '0.88rem',
+    fontWeight: isActive ? 600 : 500,
+    color: isActive ? '#0f172a' : '#64748b',
+    backgroundColor: isActive ? '#f1f5f9' : 'transparent',
+    transition: 'all 0.15s ease',
     textDecoration: 'none'
   });
 
@@ -66,42 +64,34 @@ export default function Navbar() {
         position: 'sticky',
         top: 0,
         zIndex: 1000,
-        background: 'rgba(10, 10, 15, 0.85)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+        background: '#ffffff',
+        borderBottom: '1px solid #e2e8f0',
         padding: '12px 0'
       }}
     >
       <div className="app-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {/* Brand / Logo */}
         <Link
-          to={isAuthenticated ? "/dashboard" : "/"}
-          style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}
+          to={isAuthenticated ? "/dashboard" : "/login"}
+          style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
         >
           <div
             style={{
-              width: '40px',
-              height: '40px',
-              borderRadius: '12px',
-              background: 'linear-gradient(135deg, #bb86fc 0%, #9d4edd 100%)',
+              width: '32px',
+              height: '32px',
+              borderRadius: '8px',
+              background: '#0f172a',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 4px 15px rgba(187, 134, 252, 0.4)',
-              color: '#0a0a0f'
+              color: '#ffffff'
             }}
           >
-            <Wallet size={22} strokeWidth={2.4} />
+            <Wallet size={18} strokeWidth={2.2} />
           </div>
-          <div>
-            <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f5f6fa', letterSpacing: '-0.02em', lineHeight: 1.1 }}>
-              SFM<span style={{ color: '#bb86fc' }}>.ai</span>
-            </div>
-            <div style={{ fontSize: '0.68rem', color: '#888b9e', fontWeight: 600, letterSpacing: '0.05em' }}>
-              SMART FINANCE
-            </div>
-          </div>
+          <span style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a', letterSpacing: '-0.02em' }}>
+            Smart Finance
+          </span>
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -132,7 +122,7 @@ export default function Navbar() {
                   borderRadius: '10px',
                   fontSize: '0.9rem',
                   fontWeight: 500,
-                  color: '#a0a3bd',
+                  color: '#64748b',
                   background: 'none',
                   border: '1px solid transparent',
                   cursor: 'pointer'
@@ -150,14 +140,14 @@ export default function Navbar() {
                     top: '110%',
                     left: 0,
                     minWidth: '180px',
-                    background: '#161622',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                    borderRadius: '12px',
-                    padding: '8px',
-                    boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
+                    background: '#ffffff',
+                    border: '1px solid #e2e8f0',
+                    borderRadius: '10px',
+                    padding: '6px',
+                    boxShadow: '0 4px 12px rgba(15, 23, 42, 0.08)',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '4px',
+                    gap: '2px',
                     zIndex: 1100
                   }}
                 >
@@ -166,12 +156,12 @@ export default function Navbar() {
                     onClick={() => setCalcDropdown(false)}
                     style={{
                       padding: '8px 12px',
-                      borderRadius: '8px',
-                      color: '#ddd',
+                      borderRadius: '6px',
+                      color: '#0f172a',
                       fontSize: '0.85rem',
                       textDecoration: 'none'
                     }}
-                    onMouseEnter={(e) => (e.target.style.background = 'rgba(187, 134, 252, 0.15)')}
+                    onMouseEnter={(e) => (e.target.style.background = '#f1f5f9')}
                     onMouseLeave={(e) => (e.target.style.background = 'transparent')}
                   >
                     SIP Calculator
@@ -181,12 +171,12 @@ export default function Navbar() {
                     onClick={() => setCalcDropdown(false)}
                     style={{
                       padding: '8px 12px',
-                      borderRadius: '8px',
-                      color: '#ddd',
+                      borderRadius: '6px',
+                      color: '#0f172a',
                       fontSize: '0.85rem',
                       textDecoration: 'none'
                     }}
-                    onMouseEnter={(e) => (e.target.style.background = 'rgba(187, 134, 252, 0.15)')}
+                    onMouseEnter={(e) => (e.target.style.background = '#f1f5f9')}
                     onMouseLeave={(e) => (e.target.style.background = 'transparent')}
                   >
                     Lumpsum Calculator
@@ -194,11 +184,6 @@ export default function Navbar() {
                 </div>
               )}
             </div>
-
-            <NavLink to="/contact" style={navLinkStyle}>
-              <Mail size={16} />
-              Contact
-            </NavLink>
           </nav>
         )}
 
@@ -212,26 +197,26 @@ export default function Navbar() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
-                  padding: '6px 12px',
+                  padding: '5px 12px',
                   borderRadius: '999px',
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  color: '#fff',
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  color: '#0f172a',
                   textDecoration: 'none',
-                  fontSize: '0.88rem'
+                  fontSize: '0.86rem'
                 }}
               >
                 <div
                   style={{
-                    width: '26px',
-                    height: '26px',
+                    width: '24px',
+                    height: '24px',
                     borderRadius: '50%',
-                    background: 'rgba(187, 134, 252, 0.25)',
-                    color: '#bb86fc',
+                    background: '#e2e8f0',
+                    color: '#0f172a',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontSize: '0.8rem',
+                    fontSize: '0.78rem',
                     fontWeight: 700
                   }}
                 >
@@ -269,9 +254,9 @@ export default function Navbar() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                color: '#fff',
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
+                color: '#0f172a',
                 borderRadius: '8px',
                 padding: '8px',
                 cursor: 'pointer'
@@ -289,12 +274,12 @@ export default function Navbar() {
         <div
           style={{
             padding: '16px 20px',
-            borderTop: '1px solid rgba(255,255,255,0.08)',
+            borderTop: '1px solid #e2e8f0',
             marginTop: '12px',
             display: 'flex',
             flexDirection: 'column',
             gap: '8px',
-            background: '#12121a'
+            background: '#ffffff'
           }}
         >
           <NavLink to="/dashboard" onClick={() => setMobileOpen(false)} style={navLinkStyle}>
@@ -320,10 +305,6 @@ export default function Navbar() {
           <NavLink to="/profile" onClick={() => setMobileOpen(false)} style={navLinkStyle}>
             <User size={18} />
             Profile
-          </NavLink>
-          <NavLink to="/contact" onClick={() => setMobileOpen(false)} style={navLinkStyle}>
-            <Mail size={18} />
-            Contact Us
           </NavLink>
         </div>
       )}

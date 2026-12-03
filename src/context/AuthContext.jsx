@@ -45,10 +45,6 @@ export function AuthProvider({ children }) {
       }
       return { success: false, error: data.error || 'Login failed' };
     } catch (err) {
-      if (err.require_otp) {
-        showToast(err.message || 'Please verify your email address.', 'warning');
-        return { success: false, require_otp: true, email: err.email, error: err.message };
-      }
       showToast(err.message || 'Login failed', 'error');
       return { success: false, error: err.message };
     }
@@ -57,10 +53,6 @@ export function AuthProvider({ children }) {
   const signup = async (userData) => {
     try {
       const data = await authApi.signup(userData);
-      if (data.require_otp) {
-        showToast(data.message || 'Verification code sent to your email!', 'info');
-        return { success: true, require_otp: true, email: data.email, message: data.message };
-      }
       if (data.success && data.user) {
         setUser(data.user);
         showToast(`Account created! Welcome, ${data.user.fname}!`, 'success');
@@ -69,35 +61,6 @@ export function AuthProvider({ children }) {
       return { success: false, error: data.error || 'Signup failed' };
     } catch (err) {
       showToast(err.message || 'Signup failed', 'error');
-      return { success: false, error: err.message };
-    }
-  };
-
-  const verifyOtp = async (email, otp) => {
-    try {
-      const data = await authApi.verifyOtp(email, otp);
-      if (data.success && data.user) {
-        setUser(data.user);
-        showToast(`Email verified! Welcome, ${data.user.fname}!`, 'success');
-        return { success: true, user: data.user };
-      }
-      return { success: false, error: data.error || 'Verification failed' };
-    } catch (err) {
-      showToast(err.message || 'Verification failed', 'error');
-      return { success: false, error: err.message };
-    }
-  };
-
-  const resendOtp = async (email) => {
-    try {
-      const data = await authApi.resendOtp(email);
-      if (data.success) {
-        showToast(data.message || 'New verification code sent!', 'info');
-        return { success: true, message: data.message };
-      }
-      return { success: false, error: data.error || 'Failed to resend code' };
-    } catch (err) {
-      showToast(err.message || 'Failed to resend code', 'error');
       return { success: false, error: err.message };
     }
   };
@@ -135,8 +98,6 @@ export function AuthProvider({ children }) {
         isAuthenticated: !!user,
         login,
         signup,
-        verifyOtp,
-        resendOtp,
         logout,
         deleteAccount,
         checkAuth,

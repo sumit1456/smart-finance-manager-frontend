@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Wallet, UserPlus, Lock, Mail, User, Loader2, ArrowRight, Eye, EyeOff, AlertCircle, CheckCircle2 } from 'lucide-react';
-import OtpVerificationCard from '../components/OtpVerificationCard';
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -31,7 +30,7 @@ function PasswordStrength({ password }) {
   if (!password) return null;
   const passed  = PWD_RULES.filter((r) => r.test(password)).length;
   const strength = passed <= 1 ? 'Weak' : passed <= 3 ? 'Fair' : passed === 4 ? 'Good' : 'Strong';
-  const colors  = { Weak: '#cf6679', Fair: '#f6ad55', Good: '#68d391', Strong: '#03dac6' };
+  const colors  = { Weak: '#cf6679', Fair: '#f6ad55', Good: '#68d391', Strong: '#000000' };
   const color   = colors[strength];
 
   return (
@@ -45,7 +44,7 @@ function PasswordStrength({ password }) {
               flex: 1,
               height: '3px',
               borderRadius: '2px',
-              background: i < passed ? color : 'rgba(255,255,255,0.1)',
+              background: i < passed ? color : '#e5e5e5',
               transition: 'background 0.3s'
             }}
           />
@@ -67,7 +66,7 @@ function PasswordStrength({ password }) {
                 alignItems: 'center',
                 gap: '5px',
                 fontSize: '0.75rem',
-                color: ok ? '#68d391' : '#888b9e',
+                color: ok ? '#68d391' : '#525252',
                 marginBottom: '2px',
                 transition: 'color 0.2s'
               }}
@@ -92,8 +91,6 @@ export default function SignupPage() {
   });
   const [showPwd, setShowPwd]         = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [step, setStep]               = useState('form'); // 'form' | 'otp'
-  const [otpEmail, setOtpEmail]       = useState('');
   const [loading, setLoading]         = useState(false);
   const [error, setError]             = useState('');
   const [fieldErrors, setFieldErrors] = useState({
@@ -167,10 +164,7 @@ export default function SignupPage() {
       setLoading(true);
       setError('');
       const res = await signup(formData);
-      if (res.require_otp) {
-        setOtpEmail(res.email || email);
-        setStep('otp');
-      } else if (res.success) {
+      if (res.success) {
         navigate('/dashboard', { replace: true });
       } else {
         setError(res.error || 'Registration failed.');
@@ -181,8 +175,6 @@ export default function SignupPage() {
       setLoading(false);
     }
   };
-
-  const handleOtpSuccess = () => navigate('/dashboard', { replace: true });
 
   // ── border helper ──────────────────────────────────────────────────────────
   const errStyle = (field) =>
@@ -205,41 +197,32 @@ export default function SignupPage() {
         className="glass-card"
         style={{
           width: '100%',
-          maxWidth: '480px',
-          padding: step === 'otp' ? '12px' : '36px 32px',
-          border: '1px solid rgba(187, 134, 252, 0.25)',
-          boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6)'
+          maxWidth: '460px',
+          padding: '36px 32px',
+          border: '1px solid var(--border)',
+          boxShadow: 'var(--shadow-md)'
         }}
       >
-        {step === 'otp' ? (
-          <OtpVerificationCard
-            email={otpEmail}
-            onSuccess={handleOtpSuccess}
-            onBack={() => setStep('form')}
-          />
-        ) : (
-          <>
             {/* Header */}
             <div style={{ textAlign: 'center', marginBottom: '24px' }}>
               <div
                 style={{
-                  width: '50px',
-                  height: '50px',
-                  borderRadius: '14px',
-                  background: 'linear-gradient(135deg, #03dac6 0%, #00a896 100%)',
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '10px',
+                  background: 'var(--accent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  margin: '0 auto 16px',
-                  boxShadow: '0 6px 20px rgba(3, 218, 198, 0.35)',
-                  color: '#051614'
+                  margin: '0 auto 14px',
+                  color: 'var(--accent-foreground)'
                 }}
               >
-                <Wallet size={26} strokeWidth={2.4} />
+                <Wallet size={22} strokeWidth={2.2} />
               </div>
-              <h2 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '6px' }}>Create Account</h2>
-              <p style={{ color: '#888b9e', fontSize: '0.88rem' }}>
-                Start managing and multiplying your wealth today
+              <h2 style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: '4px' }}>Create Account</h2>
+              <p style={{ color: 'var(--foreground-secondary)', fontSize: '0.88rem', marginBottom: 0 }}>
+                Start managing your expenses and savings
               </p>
             </div>
 
@@ -275,7 +258,7 @@ export default function SignupPage() {
                         left: '12px',
                         top: '50%',
                         transform: 'translateY(-50%)',
-                        color: fieldErrors.fname ? '#cf6679' : '#7e8194'
+                        color: fieldErrors.fname ? '#cf6679' : '#737373'
                       }}
                     />
                     <input
@@ -320,7 +303,7 @@ export default function SignupPage() {
                       left: '14px',
                       top: '50%',
                       transform: 'translateY(-50%)',
-                      color: fieldErrors.email ? '#cf6679' : '#7e8194'
+                      color: fieldErrors.email ? '#cf6679' : '#737373'
                     }}
                   />
                   <input
@@ -348,7 +331,7 @@ export default function SignupPage() {
                       left: '14px',
                       top: '50%',
                       transform: 'translateY(-50%)',
-                      color: fieldErrors.password ? '#cf6679' : '#7e8194'
+                      color: fieldErrors.password ? '#cf6679' : '#737373'
                     }}
                   />
                   <input
@@ -372,7 +355,7 @@ export default function SignupPage() {
                       background: 'none',
                       border: 'none',
                       cursor: 'pointer',
-                      color: '#7e8194',
+                      color: '#737373',
                       padding: 0,
                       lineHeight: 0
                     }}
@@ -397,7 +380,7 @@ export default function SignupPage() {
                       left: '14px',
                       top: '50%',
                       transform: 'translateY(-50%)',
-                      color: fieldErrors.confirm_password ? '#cf6679' : '#7e8194'
+                      color: fieldErrors.confirm_password ? '#cf6679' : '#737373'
                     }}
                   />
                   <input
@@ -421,7 +404,7 @@ export default function SignupPage() {
                       background: 'none',
                       border: 'none',
                       cursor: 'pointer',
-                      color: '#7e8194',
+                      color: '#737373',
                       padding: 0,
                       lineHeight: 0
                     }}
@@ -451,18 +434,16 @@ export default function SignupPage() {
                 marginTop: '24px',
                 textAlign: 'center',
                 fontSize: '0.88rem',
-                color: '#888b9e',
-                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+                color: 'var(--foreground-secondary)',
+                borderTop: '1px solid var(--border)',
                 paddingTop: '20px'
               }}
             >
               Already have an account?{' '}
-              <Link to="/login" style={{ color: '#03dac6', fontWeight: 600 }}>
+              <Link to="/login" style={{ color: 'var(--foreground)', fontWeight: 600 }}>
                 Sign In <ArrowRight size={14} style={{ display: 'inline', verticalAlign: 'middle' }} />
               </Link>
             </div>
-          </>
-        )}
       </div>
     </div>
   );

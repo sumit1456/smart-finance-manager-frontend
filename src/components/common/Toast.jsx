@@ -8,9 +8,9 @@ export default function Toast() {
   if (!toast) return null;
 
   const icons = {
-    success: <CheckCircle2 size={20} color="#03dac6" />,
+    success: <CheckCircle2 size={20} color="#000000" />,
     error: <AlertCircle size={20} color="#cf6679" />,
-    info: <Info size={20} color="#bb86fc" />
+    info: <Info size={20} color="#000000" />
   };
 
   const borderColors = {

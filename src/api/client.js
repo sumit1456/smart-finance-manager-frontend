@@ -45,8 +45,6 @@ export async function apiRequest(endpoint, options = {}) {
       const err = new Error(errorMsg);
       err.data = data;
       err.status = response.status;
-      err.require_otp = data?.require_otp;
-      err.email = data?.email;
       throw err;
     }
 

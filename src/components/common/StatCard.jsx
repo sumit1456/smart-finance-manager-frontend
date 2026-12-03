@@ -5,8 +5,8 @@ export default function StatCard({
   value,
   subtitle,
   icon: Icon,
-  color = '#bb86fc',
-  glowColor = 'rgba(187, 134, 252, 0.25)',
+  color = '#000000',
+  glowColor = '#e5e5e5',
   trend
 }) {
   return (
@@ -37,7 +37,7 @@ export default function StatCard({
       />
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-        <span style={{ color: '#9598a6', fontSize: '0.88rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+        <span style={{ color: '#525252', fontSize: '0.88rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
           {title}
         </span>
         {Icon && (
@@ -46,7 +46,7 @@ export default function StatCard({
               width: '42px',
               height: '42px',
               borderRadius: '12px',
-              background: `rgba(255, 255, 255, 0.05)`,
+              background: `#f0f0f0`,
               border: `1px solid ${color}40`,
               display: 'flex',
               alignItems: 'center',
@@ -64,7 +64,7 @@ export default function StatCard({
           style={{
             fontSize: '1.85rem',
             fontWeight: 800,
-            color: '#fff',
+            color: 'var(--text-primary)',
             fontFamily: 'var(--font-heading)',
             letterSpacing: '-0.02em',
             marginBottom: '6px'
@@ -74,7 +74,7 @@ export default function StatCard({
         </div>
         {subtitle && (
           <div style={{ fontSize: '0.84rem', color: '#7c8094', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            {trend && <span style={{ color: trend.positive ? '#03dac6' : '#cf6679', fontWeight: 600 }}>{trend.text}</span>}
+            {trend && <span style={{ color: trend.positive ? '#000000' : '#cf6679', fontWeight: 600 }}>{trend.text}</span>}
             <span>{subtitle}</span>
           </div>
         )}

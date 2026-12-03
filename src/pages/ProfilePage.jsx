@@ -38,7 +38,7 @@ export default function ProfilePage() {
           <h1 style={{ fontSize: '1.85rem', fontWeight: 800, marginBottom: '4px' }}>
             Account <span className="text-gradient-purple">Profile</span>
           </h1>
-          <p style={{ color: '#8b8e9f', fontSize: '0.9rem', margin: 0 }}>
+          <p style={{ color: '#525252', fontSize: '0.9rem', margin: 0 }}>
             Manage your personal profile and account credentials.
           </p>
         </div>
@@ -51,7 +51,7 @@ export default function ProfilePage() {
                 width: '80px',
                 height: '80px',
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #bb86fc 0%, #9d4edd 100%)',
+                background: 'linear-gradient(135deg, #000000 0%, #262626 100%)',
                 color: '#0d0914',
                 display: 'flex',
                 alignItems: 'center',
@@ -64,10 +64,10 @@ export default function ProfilePage() {
               {user?.fname?.charAt(0)?.toUpperCase() || 'U'}
             </div>
             <div>
-              <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#fff', marginBottom: '4px' }}>
+              <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '4px' }}>
                 {user?.fname} {user?.lname}
               </h2>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#9598a6', fontSize: '0.9rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#525252', fontSize: '0.9rem' }}>
                 <Mail size={16} />
                 <span>{user?.email}</span>
               </div>
@@ -79,33 +79,33 @@ export default function ProfilePage() {
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
               gap: '16px',
-              borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+              borderTop: '1px solid #e5e5e5',
               paddingTop: '24px'
             }}
           >
-            <div style={{ padding: '14px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.03)' }}>
-              <span style={{ fontSize: '0.78rem', color: '#7e8194', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <div style={{ padding: '14px', borderRadius: '12px', background: '#f7f7f7' }}>
+              <span style={{ fontSize: '0.78rem', color: '#737373', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 First Name
               </span>
-              <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#fff', marginTop: '4px' }}>
+              <div style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: '4px' }}>
                 {user?.fname || 'N/A'}
               </div>
             </div>
 
-            <div style={{ padding: '14px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.03)' }}>
-              <span style={{ fontSize: '0.78rem', color: '#7e8194', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <div style={{ padding: '14px', borderRadius: '12px', background: '#f7f7f7' }}>
+              <span style={{ fontSize: '0.78rem', color: '#737373', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 Last Name
               </span>
-              <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#fff', marginTop: '4px' }}>
+              <div style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: '4px' }}>
                 {user?.lname || 'N/A'}
               </div>
             </div>
 
-            <div style={{ padding: '14px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.03)' }}>
-              <span style={{ fontSize: '0.78rem', color: '#7e8194', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <div style={{ padding: '14px', borderRadius: '12px', background: '#f7f7f7' }}>
+              <span style={{ fontSize: '0.78rem', color: '#737373', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 Account ID
               </span>
-              <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#bb86fc', marginTop: '4px' }}>
+              <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#000000', marginTop: '4px' }}>
                 SFM-#{user?.id || '001'}
               </div>
             </div>
@@ -125,7 +125,7 @@ export default function ProfilePage() {
             <ShieldAlert size={20} />
             <h3 style={{ fontSize: '1.15rem', color: '#cf6679', margin: 0 }}>Danger Zone</h3>
           </div>
-          <p style={{ color: '#9598a6', fontSize: '0.88rem', marginBottom: '20px' }}>
+          <p style={{ color: '#525252', fontSize: '0.88rem', marginBottom: '20px' }}>
             Permanently delete your account and all associated transaction records. This action cannot be undone.
           </p>
           <button
@@ -161,10 +161,10 @@ export default function ProfilePage() {
           >
             <AlertTriangle size={26} />
           </div>
-          <h4 style={{ fontSize: '1.2rem', color: '#fff', marginBottom: '8px' }}>
+          <h4 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', marginBottom: '8px' }}>
             Are you absolutely sure?
           </h4>
-          <p style={{ color: '#9598a6', fontSize: '0.86rem', lineHeight: 1.5 }}>
+          <p style={{ color: '#525252', fontSize: '0.86rem', lineHeight: 1.5 }}>
             This will permanently erase your user profile, all recorded expenses, and AI query logs.
           </p>
         </div>

@@ -11,7 +11,7 @@ export default function LoadingSpinner({ text = 'Loading...', size = 32 }) {
         justifyContent: 'center',
         gap: '12px',
         padding: '30px',
-        color: '#bb86fc'
+        color: '#000000'
       }}
     >
       <Loader2
@@ -20,7 +20,7 @@ export default function LoadingSpinner({ text = 'Loading...', size = 32 }) {
           animation: 'spin 1s linear infinite'
         }}
       />
-      {text && <span style={{ color: '#9598a6', fontSize: '0.9rem', fontWeight: 500 }}>{text}</span>}
+      {text && <span style={{ color: '#525252', fontSize: '0.9rem', fontWeight: 500 }}>{text}</span>}
       <style>{`
         @keyframes spin {
           from { transform: rotate(0deg); }

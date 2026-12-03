@@ -3,8 +3,8 @@ import { Utensils, Plane, Film, ShoppingBag, MoreHorizontal } from 'lucide-react
 
 export const CATEGORY_CONFIG = {
   food: { label: 'Food & Dining', icon: Utensils, color: '#ff9f43', bg: 'rgba(255, 159, 67, 0.15)', border: 'rgba(255, 159, 67, 0.3)' },
-  travel: { label: 'Travel & Commute', icon: Plane, color: '#03dac6', bg: 'rgba(3, 218, 198, 0.15)', border: 'rgba(3, 218, 198, 0.3)' },
-  entertainment: { label: 'Entertainment & Leisure', icon: Film, color: '#bb86fc', bg: 'rgba(187, 134, 252, 0.15)', border: 'rgba(187, 134, 252, 0.3)' },
+  travel: { label: 'Travel & Commute', icon: Plane, color: '#000000', bg: '#f0f0f0', border: 'rgba(3, 218, 198, 0.3)' },
+  entertainment: { label: 'Entertainment & Leisure', icon: Film, color: '#000000', bg: '#f0f0f0', border: '#d4d4d4' },
   shopping: { label: 'Shopping & Retail', icon: ShoppingBag, color: '#ff6b9d', bg: 'rgba(255, 107, 157, 0.15)', border: 'rgba(255, 107, 157, 0.3)' },
   other: { label: 'Other & Miscellaneous', icon: MoreHorizontal, color: '#48dbfb', bg: 'rgba(72, 219, 251, 0.15)', border: 'rgba(72, 219, 251, 0.3)' }
 };
@@ -16,12 +16,12 @@ export default function CategoryBreakdown({ expenseData = {}, total = 0 }) {
     <div className="glass-card" style={{ padding: '24px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <div>
-          <h3 style={{ fontSize: '1.15rem', color: '#fff', marginBottom: '4px' }}>Category Breakdown</h3>
-          <p style={{ fontSize: '0.84rem', color: '#888b9e' }}>Detailed distribution of current spending</p>
+          <h3 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', marginBottom: '4px' }}>Category Breakdown</h3>
+          <p style={{ fontSize: '0.84rem', color: '#525252' }}>Detailed distribution of current spending</p>
         </div>
         <div style={{ textAlign: 'right' }}>
-          <span style={{ fontSize: '0.8rem', color: '#888b9e', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Total</span>
-          <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#bb86fc' }}>
+          <span style={{ fontSize: '0.8rem', color: '#525252', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Total</span>
+          <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#000000' }}>
             ₹{Number(total).toLocaleString('en-IN')}
           </div>
         </div>
@@ -38,8 +38,8 @@ export default function CategoryBreakdown({ expenseData = {}, total = 0 }) {
             <div
               key={catKey}
               style={{
-                background: 'rgba(255, 255, 255, 0.025)',
-                border: '1px solid rgba(255, 255, 255, 0.05)',
+                background: '#f7f7f7',
+                border: '1px solid #f0f0f0',
                 borderRadius: '12px',
                 padding: '14px 16px',
                 transition: 'all 0.2s ease'
@@ -63,13 +63,13 @@ export default function CategoryBreakdown({ expenseData = {}, total = 0 }) {
                     <Icon size={18} />
                   </div>
                   <div>
-                    <div style={{ fontWeight: 600, fontSize: '0.95rem', color: '#fff' }}>{config.label}</div>
-                    <div style={{ fontSize: '0.78rem', color: '#7e8194' }}>{percentage}% of total</div>
+                    <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)' }}>{config.label}</div>
+                    <div style={{ fontSize: '0.78rem', color: '#737373' }}>{percentage}% of total</div>
                   </div>
                 </div>
 
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontWeight: 700, fontSize: '1.05rem', color: '#fff' }}>
+                  <div style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--text-primary)' }}>
                     ₹{amount.toLocaleString('en-IN')}
                   </div>
                 </div>
@@ -81,7 +81,7 @@ export default function CategoryBreakdown({ expenseData = {}, total = 0 }) {
                   width: '100%',
                   height: '6px',
                   borderRadius: '3px',
-                  background: 'rgba(255, 255, 255, 0.08)',
+                  background: '#e5e5e5',
                   overflow: 'hidden'
                 }}
               >

@@ -71,8 +71,8 @@ export default function DeleteExpenseModal({ isOpen, onClose, onDeleteSuccess, e
               </option>
             ))}
           </select>
-          <div style={{ marginTop: '6px', fontSize: '0.82rem', color: '#7e8194' }}>
-            Available to deduct: <strong style={{ color: '#03dac6' }}>₹{currentAvailable.toLocaleString('en-IN')}</strong>
+          <div style={{ marginTop: '6px', fontSize: '0.82rem', color: '#737373' }}>
+            Available to deduct: <strong style={{ color: '#000000' }}>₹{currentAvailable.toLocaleString('en-IN')}</strong>
           </div>
         </div>
 
